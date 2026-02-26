@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GestionEscolarModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Area_Tecnica">
+          <Key>
+            <PropertyRef Name="id_Area_Tecnica" />
+          </Key>
+          <Property Name="id_Area_Tecnica" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre_Area_Tecnica" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estudiante">
+          <Key>
+            <PropertyRef Name="id_Estudiante" />
+          </Key>
+          <Property Name="id_Estudiante" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="50" />
+          <Property Name="Apellidos" Type="varchar" MaxLength="80" />
+          <Property Name="Direccion" Type="varchar" MaxLength="120" />
+          <Property Name="Telefono" Type="varchar" MaxLength="15" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="id_Area_Tecnica" Type="int" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Materia">
+          <Key>
+            <PropertyRef Name="id_Materia" />
+          </Key>
+          <Property Name="id_Materia" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre_Materia" Type="varchar" MaxLength="80" />
+          <Property Name="id_Profesor" Type="int" />
+          <Property Name="id_Area_Tecnica" Type="int" />
+        </EntityType>
+        <EntityType Name="Profesor">
+          <Key>
+            <PropertyRef Name="id_Profesor" />
+          </Key>
+          <Property Name="id_Profesor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre_Profesor" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Telefono" Type="nvarchar" MaxLength="20" />
+          <Property Name="Estado" Type="bit" />
+          <Property Name="id_Area_Tecnica" Type="int" />
+        </EntityType>
+        <Association Name="FK_Materia_AreaTecnica">
+          <End Role="Area_Tecnica" Type="Self.Area_Tecnica" Multiplicity="0..1" />
+          <End Role="Materia" Type="Self.Materia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Area_Tecnica">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Principal>
+            <Dependent Role="Materia">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materia_Profesor">
+          <End Role="Profesor" Type="Self.Profesor" Multiplicity="0..1" />
+          <End Role="Materia" Type="Self.Materia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profesor">
+              <PropertyRef Name="id_Profesor" />
+            </Principal>
+            <Dependent Role="Materia">
+              <PropertyRef Name="id_Profesor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profesor_AreaTecnica">
+          <End Role="Area_Tecnica" Type="Self.Area_Tecnica" Multiplicity="0..1" />
+          <End Role="Profesor" Type="Self.Profesor" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Area_Tecnica">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Principal>
+            <Dependent Role="Profesor">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_Area_Actualizar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Area" Type="int" Mode="In" />
+          <Parameter Name="NombreArea" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_Area_Eliminar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Area" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_Area_Insertar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NombreArea" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_Area_Listar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_Estudiante_Actualizar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Estudiante" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Apellidos" Type="varchar" Mode="In" />
+          <Parameter Name="Direccion" Type="varchar" Mode="In" />
+          <Parameter Name="Telefono" Type="varchar" Mode="In" />
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_Estudiante_Eliminar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Estudiante" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_Estudiante_Insertar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Apellidos" Type="varchar" Mode="In" />
+          <Parameter Name="Direccion" Type="varchar" Mode="In" />
+          <Parameter Name="Telefono" Type="varchar" Mode="In" />
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_Estudiante_Listar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_EstudianteArea_Eliminar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Estudiante" Type="int" Mode="In" />
+          <Parameter Name="id_Area" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_EstudianteArea_Insertar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id_Estudiante" Type="int" Mode="In" />
+          <Parameter Name="id_Area" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_EstudianteArea_Listar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="GestionEscolarModelStoreContainer">
+          <EntitySet Name="Area_Tecnica" EntityType="Self.Area_Tecnica" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Estudiante" EntityType="Self.Estudiante" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Materia" EntityType="Self.Materia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Profesor" EntityType="Self.Profesor" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Materia_AreaTecnica" Association="Self.FK_Materia_AreaTecnica">
+            <End Role="Area_Tecnica" EntitySet="Area_Tecnica" />
+            <End Role="Materia" EntitySet="Materia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materia_Profesor" Association="Self.FK_Materia_Profesor">
+            <End Role="Profesor" EntitySet="Profesor" />
+            <End Role="Materia" EntitySet="Materia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profesor_AreaTecnica" Association="Self.FK_Profesor_AreaTecnica">
+            <End Role="Area_Tecnica" EntitySet="Area_Tecnica" />
+            <End Role="Profesor" EntitySet="Profesor" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GestionEscolarModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Estudiante">
+          <Key>
+            <PropertyRef Name="id_Estudiante" />
+          </Key>
+          <Property Name="id_Estudiante" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Apellidos" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Direccion" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="Telefono" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="id_Area_Tecnica" Type="Int32" Nullable="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Materia">
+          <Key>
+            <PropertyRef Name="id_Materia" />
+          </Key>
+          <Property Name="id_Materia" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre_Materia" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="id_Profesor" Type="Int32" />
+          <Property Name="id_Area_Tecnica" Type="Int32" />
+          <NavigationProperty Name="Area_Tecnica" Relationship="GestionEscolarModel.FK_Materia_AreaTecnica" FromRole="Materia" ToRole="Area_Tecnica" />
+          <NavigationProperty Name="Profesor" Relationship="GestionEscolarModel.FK_Materia_Profesor" FromRole="Materia" ToRole="Profesor" />
+        </EntityType>
+        <EntityContainer Name="GestionEscolarEntities" annotation:LazyLoadingEnabled="true" a:TypeAccess="Public" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration">
+          <EntitySet Name="Estudiante" EntityType="Self.Estudiante" />
+          <EntitySet Name="Materia" EntityType="Self.Materia" />
+          <EntitySet Name="Area_Tecnica" EntityType="GestionEscolarModel.Area_Tecnica" />
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Area_Actualizar">
+            <Parameter Name="id_Area" Mode="In" Type="Int32" />
+            <Parameter Name="NombreArea" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Area_Eliminar">
+          <Parameter Name="id_Area" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Area_Insertar">
+          <Parameter Name="NombreArea" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Area_Listar" ReturnType="Collection(GestionEscolarModel.sp_Area_Listar_Result)" />
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Estudiante_Actualizar">
+            <Parameter Name="id_Estudiante" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Apellidos" Mode="In" Type="String" />
+            <Parameter Name="Direccion" Mode="In" Type="String" />
+            <Parameter Name="Telefono" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Estudiante_Eliminar">
+          <Parameter Name="id_Estudiante" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Estudiante_Insertar">
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Apellidos" Mode="In" Type="String" />
+            <Parameter Name="Direccion" Mode="In" Type="String" />
+            <Parameter Name="Telefono" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Estudiante_Listar" ReturnType="Collection(GestionEscolarModel.sp_Estudiante_Listar_Result)" />
+          <FunctionImport Name="sp_EstudianteArea_Eliminar">
+            <Parameter Name="id_Estudiante" Mode="In" Type="Int32" />
+            <Parameter Name="id_Area" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EstudianteArea_Insertar">
+            <Parameter Name="id_Estudiante" Mode="In" Type="Int32" />
+            <Parameter Name="id_Area" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EstudianteArea_Listar" ReturnType="Collection(GestionEscolarModel.sp_EstudianteArea_Listar_Result)" />
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(GestionEscolarModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(GestionEscolarModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <AssociationSet Name="FK_Materia_AreaTecnica" Association="GestionEscolarModel.FK_Materia_AreaTecnica">
+            <End Role="Area_Tecnica" EntitySet="Area_Tecnica" />
+            <End Role="Materia" EntitySet="Materia" />
+          </AssociationSet>
+          <EntitySet Name="Profesor" EntityType="GestionEscolarModel.Profesor" />
+          <AssociationSet Name="FK_Profesor_AreaTecnica" Association="GestionEscolarModel.FK_Profesor_AreaTecnica">
+            <End Role="Area_Tecnica" EntitySet="Area_Tecnica" />
+            <End Role="Profesor" EntitySet="Profesor" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materia_Profesor" Association="GestionEscolarModel.FK_Materia_Profesor">
+            <End Role="Profesor" EntitySet="Profesor" />
+            <End Role="Materia" EntitySet="Materia" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Area_Tecnica">
+          <Key>
+            <PropertyRef Name="id_Area_Tecnica" />
+          </Key>
+          <Property Name="id_Area_Tecnica" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre_Area_Tecnica" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Materia" Relationship="GestionEscolarModel.FK_Materia_AreaTecnica" FromRole="Area_Tecnica" ToRole="Materia" />
+          <NavigationProperty Name="Profesor" Relationship="GestionEscolarModel.FK_Profesor_AreaTecnica" FromRole="Area_Tecnica" ToRole="Profesor" />
+        </EntityType>
+        <ComplexType Name="sp_Area_Listar_Result">
+          <Property Type="Int32" Name="id_Area_Tecnica" Nullable="false" />
+          <Property Type="String" Name="Nombre_Area_Tecnica" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_Estudiante_Listar_Result">
+          <Property Type="Int32" Name="id_Estudiante" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Apellidos" Nullable="true" MaxLength="80" />
+          <Property Type="String" Name="Direccion" Nullable="true" MaxLength="120" />
+          <Property Type="String" Name="Telefono" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="id_Area_Tecnica" Nullable="true" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_EstudianteArea_Listar_Result">
+          <Property Type="Int32" Name="id_Estudiante" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Apellidos" Nullable="true" MaxLength="80" />
+          <Property Type="Int32" Name="id_Area_Tecnica" Nullable="false" />
+          <Property Type="String" Name="Nombre_Area_Tecnica" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <Association Name="FK_Materia_AreaTecnica">
+          <End Type="GestionEscolarModel.Area_Tecnica" Role="Area_Tecnica" Multiplicity="0..1" />
+          <End Type="GestionEscolarModel.Materia" Role="Materia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Area_Tecnica">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Principal>
+            <Dependent Role="Materia">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Profesor">
+          <Key>
+            <PropertyRef Name="id_Profesor" />
+          </Key>
+          <Property Name="id_Profesor" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre_Profesor" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Estado" Type="Boolean" />
+          <Property Name="id_Area_Tecnica" Type="Int32" />
+          <NavigationProperty Name="Area_Tecnica" Relationship="GestionEscolarModel.FK_Profesor_AreaTecnica" FromRole="Profesor" ToRole="Area_Tecnica" />
+          <NavigationProperty Name="Materia" Relationship="GestionEscolarModel.FK_Materia_Profesor" FromRole="Profesor" ToRole="Materia" />
+        </EntityType>
+        <Association Name="FK_Profesor_AreaTecnica">
+          <End Type="GestionEscolarModel.Area_Tecnica" Role="Area_Tecnica" Multiplicity="0..1" />
+          <End Type="GestionEscolarModel.Profesor" Role="Profesor" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Area_Tecnica">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Principal>
+            <Dependent Role="Profesor">
+              <PropertyRef Name="id_Area_Tecnica" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materia_Profesor">
+          <End Type="GestionEscolarModel.Profesor" Role="Profesor" Multiplicity="0..1" />
+          <End Type="GestionEscolarModel.Materia" Role="Materia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profesor">
+              <PropertyRef Name="id_Profesor" />
+            </Principal>
+            <Dependent Role="Materia">
+              <PropertyRef Name="id_Profesor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GestionEscolarModelStoreContainer" CdmEntityContainer="GestionEscolarEntities">
+          <EntitySetMapping Name="Estudiante">
+            <EntityTypeMapping TypeName="GestionEscolarModel.Estudiante">
+              <MappingFragment StoreEntitySet="Estudiante">
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="id_Estudiante" ColumnName="id_Estudiante" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+			
+          <EntitySetMapping Name="Materia">
+            <EntityTypeMapping TypeName="GestionEscolarModel.Materia">
+              <MappingFragment StoreEntitySet="Materia">
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="id_Profesor" ColumnName="id_Profesor" />
+                <ScalarProperty Name="id_Materia" ColumnName="id_Materia" />
+                <ScalarProperty Name="Nombre_Materia" ColumnName="Nombre_Materia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Area_Tecnica">
+            <EntityTypeMapping TypeName="GestionEscolarModel.Area_Tecnica">
+              <MappingFragment StoreEntitySet="Area_Tecnica">
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Nombre_Area_Tecnica" ColumnName="Nombre_Area_Tecnica" />
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="GestionEscolarModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_Area_Actualizar" FunctionName="GestionEscolarModel.Store.sp_Area_Actualizar" />
+          <FunctionImportMapping FunctionImportName="sp_Area_Eliminar" FunctionName="GestionEscolarModel.Store.sp_Area_Eliminar" />
+          <FunctionImportMapping FunctionImportName="sp_Area_Insertar" FunctionName="GestionEscolarModel.Store.sp_Area_Insertar" />
+          <FunctionImportMapping FunctionImportName="sp_Area_Listar" FunctionName="GestionEscolarModel.Store.sp_Area_Listar">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestionEscolarModel.sp_Area_Listar_Result">
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="Nombre_Area_Tecnica" ColumnName="Nombre_Area_Tecnica" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="GestionEscolarModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="GestionEscolarModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_Estudiante_Actualizar" FunctionName="GestionEscolarModel.Store.sp_Estudiante_Actualizar" />
+          <FunctionImportMapping FunctionImportName="sp_Estudiante_Eliminar" FunctionName="GestionEscolarModel.Store.sp_Estudiante_Eliminar" />
+          <FunctionImportMapping FunctionImportName="sp_Estudiante_Insertar" FunctionName="GestionEscolarModel.Store.sp_Estudiante_Insertar" />
+          <FunctionImportMapping FunctionImportName="sp_Estudiante_Listar" FunctionName="GestionEscolarModel.Store.sp_Estudiante_Listar">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestionEscolarModel.sp_Estudiante_Listar_Result">
+                <ScalarProperty Name="id_Estudiante" ColumnName="id_Estudiante" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_EstudianteArea_Eliminar" FunctionName="GestionEscolarModel.Store.sp_EstudianteArea_Eliminar" />
+          <FunctionImportMapping FunctionImportName="sp_EstudianteArea_Insertar" FunctionName="GestionEscolarModel.Store.sp_EstudianteArea_Insertar" />
+          <FunctionImportMapping FunctionImportName="sp_EstudianteArea_Listar" FunctionName="GestionEscolarModel.Store.sp_EstudianteArea_Listar">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestionEscolarModel.sp_EstudianteArea_Listar_Result">
+                <ScalarProperty Name="id_Estudiante" ColumnName="id_Estudiante" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="Nombre_Area_Tecnica" ColumnName="Nombre_Area_Tecnica" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="GestionEscolarModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestionEscolarModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="GestionEscolarModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GestionEscolarModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="GestionEscolarModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="GestionEscolarModel.Store.sp_upgraddiagrams" />
+          <EntitySetMapping Name="Profesor">
+            <EntityTypeMapping TypeName="GestionEscolarModel.Profesor">
+              <MappingFragment StoreEntitySet="Profesor">
+                <ScalarProperty Name="id_Area_Tecnica" ColumnName="id_Area_Tecnica" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Nombre_Profesor" ColumnName="Nombre_Profesor" />
+                <ScalarProperty Name="id_Profesor" ColumnName="id_Profesor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+        <DesignerProperty Name="SynchronizePropertyFacets" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentacion", "Presentacion.csproj", "{31EF542A-98F8-4BFD-8794-FC270B8E2A78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaDatos", "..\CapaDatos\CapaDatos.csproj", "{3D1017F2-854E-4042-95B8-974DE47161BB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaNegocio", "..\CapaNegocio\CapaNegocio.csproj", "{ACA15C0D-CD9B-4437-84B1-CA1F2395DEA4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31EF542A-98F8-4BFD-8794-FC270B8E2A78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31EF542A-98F8-4BFD-8794-FC270B8E2A78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31EF542A-98F8-4BFD-8794-FC270B8E2A78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31EF542A-98F8-4BFD-8794-FC270B8E2A78}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D1017F2-854E-4042-95B8-974DE47161BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D1017F2-854E-4042-95B8-974DE47161BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D1017F2-854E-4042-95B8-974DE47161BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D1017F2-854E-4042-95B8-974DE47161BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACA15C0D-CD9B-4437-84B1-CA1F2395DEA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACA15C0D-CD9B-4437-84B1-CA1F2395DEA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACA15C0D-CD9B-4437-84B1-CA1F2395DEA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACA15C0D-CD9B-4437-84B1-CA1F2395DEA4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7CA3C63C-3C14-4139-8975-7F8228C128D1}
+	EndGlobalSection
+EndGlobal

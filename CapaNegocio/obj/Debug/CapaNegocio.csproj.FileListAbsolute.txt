@@ -1,0 +1,15 @@
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaNegocio.dll.config
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaNegocio.dll
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaNegocio.pdb
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaDatos.dll
+C:\Trabajo c#\CapaNegocio\bin\Debug\EntityFramework.dll
+C:\Trabajo c#\CapaNegocio\bin\Debug\EntityFramework.SqlServer.dll
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaDatos.pdb
+C:\Trabajo c#\CapaNegocio\bin\Debug\CapaDatos.dll.config
+C:\Trabajo c#\CapaNegocio\bin\Debug\EntityFramework.xml
+C:\Trabajo c#\CapaNegocio\bin\Debug\EntityFramework.SqlServer.xml
+C:\Trabajo c#\CapaNegocio\obj\Debug\CapaNegocio.csproj.AssemblyReference.cache
+C:\Trabajo c#\CapaNegocio\obj\Debug\CapaNegocio.csproj.CoreCompileInputs.cache
+C:\Trabajo c#\CapaNegocio\obj\Debug\CapaNego.81B9D119.Up2Date
+C:\Trabajo c#\CapaNegocio\obj\Debug\CapaNegocio.dll
+C:\Trabajo c#\CapaNegocio\obj\Debug\CapaNegocio.pdb

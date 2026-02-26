@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6a8c871cd2394519be415cd934b2cbd3" Name="Diagram1" ZoomLevel="67">
+        <EntityTypeShape EntityType="GestionEscolarModel.Estudiante" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="GestionEscolarModel.Materia" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GestionEscolarModel.Area_Tecnica" Width="1.5" PointX="4" PointY="7" />
+        <AssociationConnector Association="GestionEscolarModel.FK_Materia_AreaTecnica" />
+        <EntityTypeShape EntityType="GestionEscolarModel.Profesor" Width="1.5" PointX="6.25" PointY="6.75" />
+        <AssociationConnector Association="GestionEscolarModel.FK_Profesor_AreaTecnica" />
+        <AssociationConnector Association="GestionEscolarModel.FK_Materia_Profesor" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
