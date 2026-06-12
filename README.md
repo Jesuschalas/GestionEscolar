@@ -23,7 +23,7 @@ El sistema permite registrar, actualizar, eliminar y visualizar Estudiantes, pro
 
 ## Imágenes de la ejecución del proyecto
 
-<img width="1166" height="897" alt="Captura de pantalla 2026-02-24 224106" src="https://github.com/user-attachments/assets/05dbe45b-1fd6-472b-85be-8007603e23a7" />
+<img width="1166" height="897" alt="https://github.com/Jesuschalas/GestionEscolar/blob/635a1c303becd870f661b08e6104ff224d6056e2/Captura%20de%20pantalla%202026-06-12%20184258.png" />
 <img width="1170" height="898" alt="Captura de pantalla 2026-02-24 224158" src="https://github.com/user-attachments/assets/a1b46905-7c2e-4051-9b41-91e5f94715fb" />
 <img width="1167" height="891" alt="Captura de pantalla 2026-02-24 224312" src="https://github.com/user-attachments/assets/4aaa2206-5af5-4fe6-a0ae-82a46a57f7d4" />
 <img width="867" height="847" alt="Captura de pantalla 2026-02-24 224350" src="https://github.com/user-attachments/assets/1554faf5-e232-451f-b603-1e45c2b88471" />
