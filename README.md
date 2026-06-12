@@ -23,12 +23,12 @@ El sistema permite registrar, actualizar, eliminar y visualizar Estudiantes, pro
 
 ## Imágenes de la ejecución del proyecto
 
-![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/ddfa89b452da54e4ec78df7d86724e23af77ec5b/Captura%20de%20pantalla%202026-06-12%20184314.png)
-![imagen alt](https://github.com/Jeimy-Nathaly/Manejo-de-archivos-de-texto/blob/main/tercera.png?raw=true)
-![imagen alt](https://github.com/Jeimy-Nathaly/Manejo-de-archivos-de-texto/blob/main/tercera.png?raw=true)
-![imagen alt](https://github.com/Jeimy-Nathaly/Manejo-de-archivos-de-texto/blob/main/tercera.png?raw=true)
-![imagen alt](https://github.com/Jeimy-Nathaly/Manejo-de-archivos-de-texto/blob/main/tercera.png?raw=true)
-![imagen alt](https://github.com/Jeimy-Nathaly/Manejo-de-archivos-de-texto/blob/main/tercera.png?raw=true)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184258.png)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184314.png)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184329.png)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184342.png)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184357.png)
+![imagen alt](https://github.com/Jesuschalas/GestionEscolar/blob/009df0c190808695c22828f47b91d3c12e10075c/Captura%20de%20pantalla%202026-06-12%20184425.png)
 
 ## Uso o Ejecución
 
